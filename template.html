@@ -18,7 +18,6 @@
        {{DESCRIPTOR}}        one muted line under the titles
        {{SHORT_BIO}}         one paragraph, plain text
        {{META_DESCRIPTION}}  first sentence of SHORT_BIO
-       {{CALENDLY}}          https://calendly.com/...
        {{EMAIL}}             address only, no "mailto:"
        {{PHONE}}             E.164, no spaces: +4915112345678 (used by the
                              dialler only, never shown on the page)
@@ -33,6 +32,9 @@
     4. An Impressum is required only for a German business page. This card is
        Gulf-based and has none; add one back if that changes.
     5. Generate the .vcf: edit the CONTACT block in tools/make_vcf.py, run it.
+    6. This card has one action button because there was no booking link.
+       The .actions block carries a commented-out second button and the
+       .btn-ghost rule it needs; uncomment both if this person has one.
   ===========================================================================
 -->
 <html lang="en">
@@ -207,6 +209,9 @@ h1{
   transition:opacity .15s ease,background-color .15s ease,color .15s ease;
 }
 .btn-primary{background:var(--white);color:var(--navy);border:1px solid var(--white)}
+/* Unused while there is only one action. Kept so restoring the "Book a
+   meeting" button is a markup change, not a CSS one -- and so template.html
+   carries the pair forward for the next partner. */
 .btn-ghost{background:transparent;color:var(--white);border:1px solid var(--white)}
 
 /* -------------------------------------------------------------- below fold */
@@ -269,7 +274,8 @@ footer p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
 }
 .btn:active{opacity:.86}
 
-/* Below 340px the two buttons stop fitting side by side. */
+/* Below 340px two buttons stop fitting side by side. Moot with one button,
+   kept for when the second one comes back. */
 @media (max-width:339px){
   :root{--pad:18px}
   .actions{flex-direction:column}
@@ -312,8 +318,14 @@ footer p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
     <hr class="rule">
 
     <div class="actions">
-      <a class="btn btn-primary" href="{{CALENDLY}}" rel="noopener">Book a meeting</a>
-      <a class="btn btn-ghost" href="{{VCF}}" type="text/vcard" download="{{VCF}}">Save contact</a>
+      <!-- There is no booking link, so "Save contact" is the only action and
+           takes the primary (solid) treatment. To restore the pair when a
+           Calendly URL exists: uncomment the line below and change the
+           "Save contact" class back to btn-ghost. The .btn-ghost rule and the
+           narrow-screen stacking are both still in the stylesheet.
+      <a class="btn btn-primary" href="CALENDLY_URL" rel="noopener">Book a meeting</a>
+      -->
+      <a class="btn btn-primary" href="{{VCF}}" type="text/vcard" download="{{VCF}}">Save contact</a>
     </div>
   </section>
 

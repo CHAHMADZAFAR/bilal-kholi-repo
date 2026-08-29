@@ -10,18 +10,21 @@
   ground, Silver Grey body, Champagne Silver hairline. See the palette note
   in the <style> block for the measured contrast ratios.
 
-  STILL OUTSTANDING
+  OUTSTANDING, COSMETIC ONLY
   ---------------------------------------------------------------------------
-    {{CALENDLY}}          The booking link behind "Book a meeting". There is
-                          none yet, so on a deployed page that button is a
-                          DEAD LINK -- it resolves as a relative path and
-                          404s. Either put the real URL in, or delete the
-                          button and let "Save contact" run full width.
     assets/logo.svg       The Bell Curve wordmark. Until it exists the hero
                           sets the firm name in type; see TODO(LOGO) below.
-                          Cosmetic, does not block.
+                          Does not block anything.
 
-  Pre-deploy check: `! grep -q "{{" index.html`
+  There is no booking link, so the "Book a meeting" button was removed rather
+  than left pointing at a placeholder that would 404 on the live site. See
+  the comment in the .actions block for how to put it back.
+
+  Pre-deploy check -- must print nothing (this comment is skipped, since it
+  necessarily mentions the brace syntax itself):
+
+      sed '1,/^-->$/d' index.html | grep -n '{''{'
+
 
   Impressum: deliberately not present. It is a German requirement (DDG,
   formerly TMG s.5) and was on the ReVora card for that reason; Bell Curve
@@ -200,6 +203,9 @@ h1{
   transition:opacity .15s ease,background-color .15s ease,color .15s ease;
 }
 .btn-primary{background:var(--white);color:var(--navy);border:1px solid var(--white)}
+/* Unused while there is only one action. Kept so restoring the "Book a
+   meeting" button is a markup change, not a CSS one -- and so template.html
+   carries the pair forward for the next partner. */
 .btn-ghost{background:transparent;color:var(--white);border:1px solid var(--white)}
 
 /* -------------------------------------------------------------- below fold */
@@ -262,7 +268,8 @@ footer p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
 }
 .btn:active{opacity:.86}
 
-/* Below 340px the two buttons stop fitting side by side. */
+/* Below 340px two buttons stop fitting side by side. Moot with one button,
+   kept for when the second one comes back. */
 @media (max-width:339px){
   :root{--pad:18px}
   .actions{flex-direction:column}
@@ -305,8 +312,14 @@ footer p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
     <hr class="rule">
 
     <div class="actions">
-      <a class="btn btn-primary" href="{{CALENDLY}}" rel="noopener">Book a meeting</a>
-      <a class="btn btn-ghost" href="bilal.vcf" type="text/vcard" download="Bilal-Khouli.vcf">Save contact</a>
+      <!-- There is no booking link, so "Save contact" is the only action and
+           takes the primary (solid) treatment. To restore the pair when a
+           Calendly URL exists: uncomment the line below and change the
+           "Save contact" class back to btn-ghost. The .btn-ghost rule and the
+           narrow-screen stacking are both still in the stylesheet.
+      <a class="btn btn-primary" href="CALENDLY_URL" rel="noopener">Book a meeting</a>
+      -->
+      <a class="btn btn-primary" href="bilal.vcf" type="text/vcard" download="Bilal-Khouli.vcf">Save contact</a>
     </div>
   </section>
 

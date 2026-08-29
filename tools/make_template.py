@@ -78,7 +78,6 @@ HEADER = """<!--
        {{DESCRIPTOR}}        one muted line under the titles
        {{SHORT_BIO}}         one paragraph, plain text
        {{META_DESCRIPTION}}  first sentence of SHORT_BIO
-       {{CALENDLY}}          https://calendly.com/...
        {{EMAIL}}             address only, no "mailto:"
        {{PHONE}}             E.164, no spaces: +4915112345678 (used by the
                              dialler only, never shown on the page)
@@ -93,6 +92,9 @@ HEADER = """<!--
     4. An Impressum is required only for a German business page. This card is
        Gulf-based and has none; add one back if that changes.
     5. Generate the .vcf: edit the CONTACT block in tools/make_vcf.py, run it.
+    6. This card has one action button because there was no booking link.
+       The .actions block carries a commented-out second button and the
+       .btn-ghost rule it needs; uncomment both if this person has one.
   ===========================================================================
 -->
 """

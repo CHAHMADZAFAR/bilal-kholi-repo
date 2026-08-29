@@ -15,23 +15,35 @@ the CSS and the generator scripts came across as-is.
 
 ---
 
-## Blocking before launch
+## State
 
 The card is served from **https://bilal-kholi-repo.vercel.app/**.
 
-**One item still blocks a clean launch: the Calendly link.**
+Nothing blocks launch. The portrait, phone number, vCard and social preview
+are all in place and committed, and there are no placeholders left in
+`index.html`:
 
 ```bash
-grep -n '{{' index.html
+sed '1,/^-->$/d' index.html | grep -n '{''{'   # must print nothing
 ```
 
-| Missing | Where | Why it matters |
-|---|---|---|
-| `{{CALENDLY}}` | the "Book a meeting" button | **dead link on the live page** — `{{CALENDLY}}` resolves as a relative path and 404s. Either put the real URL in, or delete the button and let "Save contact" run full width. |
-| `assets/logo.svg` | hero wordmark | cosmetic, does not block — see below |
+### On the missing booking link
 
-Everything else is in place: the portrait, the phone number, the vCard and
-the social preview are all generated and committed.
+There was no Calendly URL, so the **"Book a meeting" button was removed**
+rather than left pointing at a placeholder that would 404 on the live site.
+"Save contact" is now the single action and takes the primary (solid)
+treatment.
+
+Putting the pair back is a markup change only — the `.btn-ghost` rule and
+the narrow-screen stacking behaviour are both still in the stylesheet, and
+`template.html` carries them forward for the next partner:
+
+```bash
+grep -n -A6 'class="actions"' index.html
+```
+
+Uncomment the "Book a meeting" line, drop the real URL in, and change
+"Save contact" back to `btn-ghost`.
 
 ### On the portrait
 
