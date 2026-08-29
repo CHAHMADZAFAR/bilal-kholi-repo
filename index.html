@@ -31,11 +31,10 @@
   than left pointing at a placeholder that would 404 on the live site. See
   the comment in the .actions block for how to put it back.
 
-  Pre-deploy check -- must print nothing (this comment is skipped, since it
-  necessarily mentions the brace syntax itself):
-
-      sed '1,/^-->$/d' index.html | grep -n '{''{'
-
+  Pre-deploy check: see README, "State". It cannot be written here -- the
+  command needs a comment-closing sequence as its delimiter, and putting one
+  inside a comment ends the comment and dumps the rest of this text onto the
+  rendered page.
 
   Impressum: deliberately not present. It is a German requirement (DDG,
   formerly TMG s.5) and was on the ReVora card for that reason; Bell Curve

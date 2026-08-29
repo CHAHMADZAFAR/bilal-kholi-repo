@@ -103,6 +103,23 @@ HEADER = """<!--
 def main():
     src = open(SRC, encoding="utf-8").read()
 
+    # A "-->" anywhere inside the header comment closes it early and dumps the
+    # rest of the comment onto the rendered page as visible text. That shipped
+    # once, from a shell snippet whose sed range used "-->" as its delimiter.
+    # The invariant: the first comment terminator in the file is the line that
+    # closes the header, and it stands alone on that line.
+    first = src.find("--" + ">")
+    if first == -1:
+        sys.exit("error: index.html has no closing header comment.")
+    line_start = src.rfind("\n", 0, first) + 1
+    line_end = src.find("\n", first)
+    line = src[line_start:line_end if line_end != -1 else len(src)]
+    if line.strip() != "--" + ">":
+        sys.exit("error: the header comment closes early, on this line:\n"
+                 f"    {line.strip()[:78]}\n"
+                 "  Everything after it renders as visible text on the page. "
+                 "Remove the stray comment terminator.")
+
     # index.html may still carry {{SITE_URL}}, {{CALENDLY}}, {{PHONE}} and
     # {{WHATSAPP_DIGITS}} -- they are unknown for this card and are already in
     # template form, so they pass straight through.

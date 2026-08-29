@@ -24,7 +24,7 @@ are all in place and committed, and there are no placeholders left in
 `index.html`:
 
 ```bash
-sed '1,/^-->$/d' index.html | grep -n '{''{'   # must print nothing
+grep -n '{''{' index.html   # only the header comment may match
 ```
 
 ### On the missing booking link
