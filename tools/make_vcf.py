@@ -29,15 +29,13 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # --------------------------------------------------------------------------
 # CONTACT -- the only block you need to touch
 # --------------------------------------------------------------------------
-# From Bilal's LinkedIn profile export. TEL is the one field still missing:
-# the profile does not carry a number, so the script refuses to run until a
-# real one is put in.
+# From Bilal's LinkedIn profile export; the number was supplied separately.
 FAMILY_NAME = "Khouli"
 GIVEN_NAME = "Bilal"
 FULL_NAME = "Bilal Khouli"
 ORG = "Bell Curve Consultancy"
 TITLE = "Managing Partner"
-TEL_CELL = "TODO"          # display form, e.g. "+966 5X XXX XXXX"
+TEL_CELL = "+973 3606 1662"
 EMAIL = "bilal@globalsuhaimi.net"
 URL = "https://bellcurveconsultancy.com"
 
