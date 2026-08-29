@@ -48,6 +48,9 @@ SUBS = [
     ('<p class="wordmark">Bell Curve Consultancy</p>', '<p class="wordmark">{{ORG}}</p>'),
     ('<meta property="og:site_name" content="Bell Curve Consultancy">',
      '<meta property="og:site_name" content="{{ORG}}">'),
+    ("https://bilal-kholi-repo.vercel.app", "{{SITE_URL}}"),
+    ("https://wa.me/97336061662", "https://wa.me/{{WHATSAPP_DIGITS}}"),
+    ("tel:+97336061662", "tel:{{PHONE}}"),
     ("https://www.linkedin.com/in/bilal-khouli-ab697a63", "{{LINKEDIN}}"),
     ("mailto:bilal@globalsuhaimi.net", "mailto:{{EMAIL}}"),
     ('src="assets/photo.jpg"', 'src="{{PHOTO}}"'),
@@ -126,7 +129,9 @@ def main():
     # rewrite, so company names legitimately survive here. What must NOT is
     # anything that identifies Bilal himself.
     leftover = [t for t in ("Bilal", "Khouli", "globalsuhaimi", "bilal-khouli",
-                            "Managing Partner", "bilal.vcf") if t in out]
+                            "Managing Partner", "bilal.vcf",
+                            "97336061662", "3606", "vercel.app",
+                            "bilal-kholi-repo") if t in out]
     if leftover:
         print("  !! person-specific strings still present:", leftover)
         sys.exit(1)

@@ -17,44 +17,42 @@ the CSS and the generator scripts came across as-is.
 
 ## Blocking before launch
 
-**The card is not deployable yet.** Six things are missing, and each is left
-as a visible placeholder rather than guessed at. The LinkedIn profile export
-that this card was built from does not contain any of them.
+The card is served from **https://bilal-kholi-repo.vercel.app/**.
+
+**One item still blocks a clean launch: the Calendly link.**
 
 ```bash
-grep -n '{{' index.html      # the four text placeholders
+grep -n '{{' index.html
 ```
 
-| Missing | Where | Why it blocks |
+| Missing | Where | Why it matters |
 |---|---|---|
-| `{{PHONE}}` | `tel:` link, and `TEL_CELL` in `tools/make_vcf.py` | the Call row is dead, and `make_vcf.py` refuses to run |
-| `{{WHATSAPP_DIGITS}}` | the WhatsApp row | same number, digits only, no `+` |
-| `{{CALENDLY}}` | the "Book a meeting" button | the primary call to action goes nowhere |
-| `{{SITE_URL}}` | `canonical`, `og:url`, `og:image` | Open Graph images must be absolute URLs, so the WhatsApp and Slack preview stays broken until this is real |
-| `assets/photo.jpg` | hero portrait, vCard, social preview | not committed — see below |
-| `assets/logo.svg` | hero wordmark | not committed — see below |
+| `{{CALENDLY}}` | the "Book a meeting" button | **dead link on the live page** — `{{CALENDLY}}` resolves as a relative path and 404s. Either put the real URL in, or delete the button and let "Save contact" run full width. |
+| `assets/logo.svg` | hero wordmark | cosmetic, does not block — see below |
+
+Everything else is in place: the portrait, the phone number, the vCard and
+the social preview are all generated and committed.
 
 ### On the portrait
 
-There is no portrait in this repository. The Besan card shipped a real
-400×400 photo; nothing equivalent was supplied for Bilal, and a stand-in
-committed as `assets/photo.jpg` would be indistinguishable from the real
-thing three months from now, so none was.
+`assets/photo.jpg` is the real portrait, 640×640, supplied separately and
+committed. It arrived in the repository root as `BILAL KHOULI.jpg` and was
+moved to where the page and both generators expect it.
 
-Drop the real portrait in at `assets/photo.jpg` (square, 400×400 or larger —
-do not upscale a smaller one), then regenerate the two files that embed it:
+If you ever replace it, **re-run both generators** — the vCard embeds its own
+re-encoded copy and the social preview composites it:
 
 ```bash
 pip install Pillow
-python3 tools/make_vcf.py       # embeds it in the vCard
-python3 tools/make_assets.py    # composites it into the social preview
+python3 tools/make_vcf.py
+python3 tools/make_assets.py
 ```
 
-To work on the layout before the photo arrives, generate the labelled
-stand-in — it says PLACEHOLDER across it, on purpose:
+To work on the layout without a photo, there is a labelled stand-in behind
+two explicit flags, so it cannot clobber the real file by accident:
 
 ```bash
-python3 tools/make_assets.py --placeholder-photo
+python3 tools/make_assets.py --placeholder-photo --force
 ```
 
 ### On the logo
@@ -122,11 +120,12 @@ navy on white 13.8:1   slate on white 8.1:1   muted on white 5.0:1
 
 ```
 index.html          the page. Inline CSS and JS, no dependencies.
-bilal.vcf           vCard 3.0, generated. NOT YET BUILT (needs the phone
-                    number and the portrait). Never hand-edit it.
+bilal.vcf           vCard 3.0, generated, 27 KB. Never hand-edit it.
 vercel.json         headers only: the vCard content type, caching, CSP.
 template.html       the same page with {{PLACEHOLDERS}}, for the next partner.
+assets/photo.jpg    portrait, 640x640
 assets/bg.jpg       star field behind the hero
+assets/og.jpg       1200x630 social preview, generated
 assets/favicon.svg  placeholder mark, navy normal-distribution curve
 tools/make_vcf.py       regenerates bilal.vcf
 tools/make_assets.py    regenerates bg.jpg and og.jpg
@@ -171,15 +170,18 @@ deployment, not against this.
 
 ## Deploy to Vercel
 
-This repository is **not linked to a Vercel project yet**, and should not be
-until the blocking items above are filled in.
-
 The repository root is the site root. There is no build.
+
+If the project is not linked yet:
 
 1. New Project → import this repository.
 2. Framework Preset: **Other**. Build Command: empty. Output Directory: `./`.
-3. Set the Production Branch to whichever branch you settle on.
+3. Set the Production Branch to `claude/build-bilal-partner-page-ubaygm`
+   (or merge that branch first and use the default branch).
 4. Deploy.
+
+Once linked, every push to the production branch redeploys; pushes to other
+branches get preview URLs.
 
 ### Verify after every deploy — do not assume
 
@@ -188,7 +190,7 @@ Without it iOS opens the file as plain text instead of offering to add the
 contact.
 
 ```bash
-curl -sI https://<your-domain>/bilal.vcf | grep -i content-type
+curl -sI https://bilal-kholi-repo.vercel.app/bilal.vcf | grep -i content-type
 # expected: content-type: text/vcard; charset=utf-8
 ```
 
