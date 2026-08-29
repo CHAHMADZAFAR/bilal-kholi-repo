@@ -53,7 +53,7 @@ SUBS = [
     ("tel:+97336061662", "tel:{{PHONE}}"),
     ("https://www.linkedin.com/in/bilal-khouli-ab697a63", "{{LINKEDIN}}"),
     ("mailto:bilal@globalsuhaimi.net", "mailto:{{EMAIL}}"),
-    ('src="assets/photo.jpg"', 'src="{{PHOTO}}"'),
+    ('src="assets/photo.jpg?v=2"', 'src="{{PHOTO}}"'),
     ('href="bilal.vcf"', 'href="{{VCF}}"'),
     ('download="Bilal-Khouli.vcf"', 'download="{{VCF}}"'),
     ("Bilal Khouli", "{{FULL_NAME}}"),

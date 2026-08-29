@@ -10,6 +10,17 @@
   ground, Silver Grey body, Champagne Silver hairline. See the palette note
   in the <style> block for the measured contrast ratios.
 
+  NOTE ON ?v=2
+  ---------------------------------------------------------------------------
+  The portrait and the social preview carry a ?v=2 query. Both files were
+  added after the site had already been deployed once, and the old
+  vercel.json cached everything under /assets/ as "immutable" for a year --
+  which applied to the 404s those two paths returned before they existed. An
+  immutable response is never revalidated, so a hard refresh does not clear
+  it. The query gives them a new cache key. vercel.json no longer sets
+  immutable, so this is a one-off: drop ?v=2 once the live page is confirmed
+  good, or bump it if either file is ever replaced.
+
   OUTSTANDING, COSMETIC ONLY
   ---------------------------------------------------------------------------
     assets/logo.svg       The Bell Curve wordmark. Until it exists the hero
@@ -48,14 +59,14 @@
 <meta property="og:site_name" content="Bell Curve Consultancy">
 <meta property="og:title" content="Bilal Khouli — Managing Partner, Bell Curve Consultancy">
 <meta property="og:description" content="Bilal Khouli is Managing Partner of Bell Curve Consultancy, working on leadership intelligence and executive advisory for boards and CEOs across the Gulf.">
-<meta property="og:image" content="https://bilal-kholi-repo.vercel.app/assets/og.jpg">
+<meta property="og:image" content="https://bilal-kholi-repo.vercel.app/assets/og.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Bilal Khouli — Managing Partner, Bell Curve Consultancy">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Bilal Khouli — Managing Partner, Bell Curve Consultancy">
 <meta name="twitter:description" content="Bilal Khouli is Managing Partner of Bell Curve Consultancy, working on leadership intelligence and executive advisory for boards and CEOs across the Gulf.">
-<meta name="twitter:image" content="https://bilal-kholi-repo.vercel.app/assets/og.jpg">
+<meta name="twitter:image" content="https://bilal-kholi-repo.vercel.app/assets/og.jpg?v=2">
 
 <style>
 /* --------------------------------------------------------------------------
@@ -298,7 +309,7 @@ footer p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
   <section class="hero">
     <p class="wordmark">Bell Curve Consultancy</p>
 
-    <img class="portrait" src="assets/photo.jpg"
+    <img class="portrait" src="assets/photo.jpg?v=2"
          alt="Bilal Khouli"
          width="640" height="640" fetchpriority="high" decoding="async">
 
