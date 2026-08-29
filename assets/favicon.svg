@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Bell Curve Consultancy">
+<title>Bell Curve Consultancy</title>
+<!-- PLACEHOLDER, not the Bell Curve brand mark. There is no wordmark asset
+     yet, so rather than invent one this is the plain geometric figure the
+     firm is named after: a normal distribution over its baseline, drawn in
+     Signature Navy. Replace it when the real mark arrives. -->
+<path d="M4 50h56" fill="none" stroke="#1F2C4C" stroke-width="4" stroke-linecap="round"/>
+<path d="M6 50c9 0 9-36 26-36s17 36 26 36" fill="none" stroke="#1F2C4C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

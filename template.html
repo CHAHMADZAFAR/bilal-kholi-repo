@@ -1,0 +1,418 @@
+<!doctype html>
+<!--
+  ===========================================================================
+  TEMPLATE. Generated from index.html by tools/make_template.py -- do not
+  edit this file by hand, edit index.html and regenerate.
+
+  To make a card for someone else:
+    1. cp template.html <person>/index.html
+    2. Replace every placeholder below:
+
+       {{FULL_NAME}}         Ada Lovelace
+       {{ORG}}               the firm shown in the hero wordmark
+       {{TITLE_1}}           full first title, for <title> and og tags
+       {{TITLE_1_ROLE}}      the part before the comma ("Head of Engineering")
+       {{TITLE_1_ORG}}       the part after it ("ReVora")
+       {{TITLE_2_ROLE}}      second role, or delete the whole line
+       {{TITLE_2_ORG}}       its organisation
+       {{DESCRIPTOR}}        one muted line under the titles
+       {{SHORT_BIO}}         one paragraph, plain text
+       {{META_DESCRIPTION}}  first sentence of SHORT_BIO
+       {{CALENDLY}}          https://calendly.com/...
+       {{EMAIL}}             address only, no "mailto:"
+       {{PHONE}}             E.164, no spaces: +4915112345678 (used by the
+                             dialler only, never shown on the page)
+       {{WHATSAPP_DIGITS}}   digits only, no "+", no spaces: 4915112345678
+       {{LINKEDIN}}          https://www.linkedin.com/in/...
+       {{PHOTO}}             assets/photo.jpg
+       {{VCF}}               the .vcf filename (href and download filename)
+       {{SITE_URL}}          the card's own domain, no trailing slash
+
+    3. Rewrite the three work blocks, the bio and the closing line by hand --
+       they are prose, not fields.
+    4. An Impressum is required only for a German business page. This card is
+       Gulf-based and has none; add one back if that changes.
+    5. Generate the .vcf: edit the CONTACT block in tools/make_vcf.py, run it.
+  ===========================================================================
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#1F2C4C">
+
+<title>{{FULL_NAME}} — {{TITLE_1}}</title>
+<meta name="description" content="{{META_DESCRIPTION}}">
+<link rel="canonical" href="{{SITE_URL}}/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+<meta property="og:type" content="profile">
+<meta property="og:url" content="{{SITE_URL}}/">
+<meta property="og:site_name" content="{{ORG}}">
+<meta property="og:title" content="{{FULL_NAME}} — {{TITLE_1}}">
+<meta property="og:description" content="{{META_DESCRIPTION}}">
+<meta property="og:image" content="{{SITE_URL}}/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{FULL_NAME}} — {{TITLE_1}}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{FULL_NAME}} — {{TITLE_1}}">
+<meta name="twitter:description" content="{{META_DESCRIPTION}}">
+<meta name="twitter:image" content="{{SITE_URL}}/assets/og.jpg">
+
+<style>
+/* --------------------------------------------------------------------------
+   Brand. Bell Curve Consultancy Brand Guidelines (July 2026): Signature Navy
+   ground, Silver Grey body, Champagne Silver as the premium mark. Navy hero
+   over a white page. Light theme is fixed: prefers-color-scheme is
+   deliberately ignored.
+
+   Bell Curve Blue #0077B6 is deliberately NOT used here. It measures 2.8:1
+   on Signature Navy, under the 3:1 bar for non-text UI, and this page's only
+   accent is a hairline rule -- exactly the case the guidelines warn about.
+   Champagne Silver carries the rule instead, at 7.1:1.
+
+   Contrast, measured (WCAG 2.1), all pass AA:
+     white on navy 13.8:1   silver on navy 8.0:1   dim silver on navy 6.8:1
+     champagne on navy 7.1:1
+     navy on white 13.8:1   slate on white 8.1:1   muted on white 5.0:1
+   -------------------------------------------------------------------------- */
+:root{
+  --page:#FFFFFF;
+  --navy:#1F2C4C;        /* Signature Navy */
+  --navy-deep:#061A2F;   /* Deep Navy */
+  --sky:#B8C7D6;         /* Silver Grey */
+  --sky-dim:#A6B8CB;
+  --champagne:#C8B98E;   /* Champagne Silver -- the one accent */
+  --white:#FFFFFF;
+  --slate:#44506A;
+  --muted:#667085;
+  --col:460px;
+  --pad:22px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--page);
+  color:var(--slate);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:16px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-wrap:break-word;
+}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+
+.card{max-width:var(--col);margin:0 auto}
+
+.sr-only{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0;
+}
+
+/* -------------------------------------------------------------- above fold */
+.hero{
+  position:relative;
+  /* Solid navy underneath, so the hero is correct even if the star field
+     image never arrives. */
+  background-color:var(--navy);
+  background-image:url("assets/bg.jpg");
+  background-position:center;
+  background-size:cover;
+  background-repeat:no-repeat;
+  padding:20px var(--pad) 26px;
+  text-align:center;
+  color:var(--white);
+}
+/* Flat scrim, not a gradient: guarantees text contrast over any star field. */
+.hero::before{content:"";position:absolute;inset:0;background:rgba(31,44,76,.55)}
+.hero>*{position:relative}
+
+/* TODO(LOGO): there is no Bell Curve wordmark asset, so the firm name is set
+   in the page's own type rather than shipping an invented logo lockup. When
+   the real wordmark arrives, drop it in at assets/logo.svg and swap this for
+   the <img class="logo"> the layout was built around. */
+.wordmark{
+  margin:0 auto 18px;
+  color:var(--champagne);
+  font-size:11px;font-weight:600;
+  letter-spacing:3px;text-indent:3px;
+  text-transform:uppercase;
+}
+
+.portrait{
+  width:clamp(96px,30vw,124px);
+  height:clamp(96px,30vw,124px);
+  margin:0 auto 18px;
+  border-radius:12px;
+  object-fit:cover;
+  background:var(--navy-deep);
+}
+
+h1{
+  margin:0 0 12px;
+  color:var(--white);
+  font-size:clamp(20px,6.1vw,26px);
+  font-weight:700;
+  line-height:1.24;
+  letter-spacing:.13em;
+  text-transform:uppercase;
+  /* the trailing letter-space would otherwise push the line off-centre */
+  text-indent:.13em;
+}
+
+.title{
+  margin:0;
+  color:var(--sky);
+  font-size:11.5px;
+  line-height:1.65;
+  letter-spacing:2.2px;
+  text-indent:2.2px;
+  /* keeps the long second title breaking at its comma rather than
+     orphaning a single word on a third line */
+  text-wrap:balance;
+}
+/* Each half of a "Role, Organisation" title is an inline-block, so when the
+   line has to wrap it can only break at the comma. Without this the browser
+   breaks mid-role ("JVs & Corporate Affairs / Advisor, Global Suhaimi Group"),
+   which splits the job title away from the employer it belongs to. */
+.title span{display:inline-block}
+.descriptor{
+  margin:10px 0 0;
+  color:var(--sky-dim);
+  font-size:12.5px;
+  line-height:1.5;
+  text-wrap:balance;
+}
+
+/* The one decorative element on the page. */
+.rule{
+  width:54px;height:1px;
+  margin:18px auto;
+  border:0;
+  background:var(--champagne);
+}
+
+.actions{display:flex;gap:10px}
+.btn{
+  flex:1 1 0;
+  display:flex;align-items:center;justify-content:center;
+  min-height:52px;padding:8px 10px;
+  border-radius:6px;
+  font-size:13.5px;font-weight:600;letter-spacing:.05em;
+  text-decoration:none;
+  transition:opacity .15s ease,background-color .15s ease,color .15s ease;
+}
+.btn-primary{background:var(--white);color:var(--navy);border:1px solid var(--white)}
+.btn-ghost{background:transparent;color:var(--white);border:1px solid var(--white)}
+
+/* -------------------------------------------------------------- below fold */
+.below{
+  padding:0 var(--pad) 34px;
+  /* Skip layout/paint for off-screen sections until they are scrolled to. */
+  content-visibility:auto;
+  contain-intrinsic-size:auto 900px;
+}
+
+.links{margin:22px 0 6px;border:0}
+.row{
+  display:flex;align-items:center;gap:14px;
+  min-height:48px;padding:6px 0;
+  color:var(--navy);
+  font-size:14.5px;font-weight:500;
+  text-decoration:none;
+  transition:color .15s ease;
+}
+.row svg{flex:none;width:20px;height:20px;color:var(--navy)}
+
+.bio{
+  margin:22px 0 0;
+  color:var(--slate);
+  font-size:14px;
+  line-height:1.72;
+}
+
+.work{margin:30px 0 0}
+.work-block+.work-block{margin-top:24px}
+.work h3{
+  margin:0 0 7px;
+  color:var(--navy);
+  font-size:14px;font-weight:700;
+  letter-spacing:1.6px;text-indent:1.6px;
+  line-height:1.4;
+}
+.work h3 a{text-decoration:none;border-bottom:1px solid rgba(31,44,76,.32);padding-bottom:2px}
+.work p{margin:0;color:var(--slate);font-size:14px;line-height:1.72}
+
+footer{margin:34px 0 0}
+footer p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
+.colophon{
+  margin-top:16px;
+  font-size:11.5px;line-height:1.8;
+}
+
+/* ------------------------------------------------------------ interaction */
+:where(a):focus-visible{
+  outline:2px solid var(--navy);
+  outline-offset:3px;
+  border-radius:4px;
+}
+.hero :where(a):focus-visible{outline-color:var(--white)}
+@media (hover:hover){
+  .btn-primary:hover{background:var(--sky);border-color:var(--sky)}
+  .btn-ghost:hover{background:var(--white);color:var(--navy)}
+  .row:hover{color:var(--navy-deep)}
+  .row:hover svg{color:var(--navy-deep)}
+}
+.btn:active{opacity:.86}
+
+/* Below 340px the two buttons stop fitting side by side. */
+@media (max-width:339px){
+  :root{--pad:18px}
+  .actions{flex-direction:column}
+}
+/* ~3px of tracking, trimmed just enough that the longer second title sits
+   on a single line once the column reaches full width. Measured, not guessed:
+   the line renders 387px wide against 404px of column. */
+@media (min-width:360px){
+  .title{letter-spacing:2.8px;text-indent:2.8px}
+}
+/* Once the card is at full width there is room to breathe. */
+@media (min-width:480px){
+  :root{--pad:28px}
+  .hero{padding-top:30px;padding-bottom:32px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms !important;animation-duration:.01ms !important}
+}
+</style>
+</head>
+
+<body>
+<main class="card">
+
+  <!-- ================================================== above the fold === -->
+  <section class="hero">
+    <p class="wordmark">{{ORG}}</p>
+
+    <img class="portrait" src="{{PHOTO}}"
+         alt="{{FULL_NAME}}"
+         width="400" height="400" fetchpriority="high" decoding="async">
+
+    <h1>{{FULL_NAME}}</h1>
+
+    <p class="title"><span>{{TITLE_1_ROLE}},</span> <span>{{TITLE_1_ORG}}</span></p>
+    <p class="title"><span>{{TITLE_2_ROLE}},</span> <span>{{TITLE_2_ORG}}</span></p>
+
+    <p class="descriptor">{{DESCRIPTOR}}</p>
+
+    <hr class="rule">
+
+    <div class="actions">
+      <a class="btn btn-primary" href="{{CALENDLY}}" rel="noopener">Book a meeting</a>
+      <a class="btn btn-ghost" href="{{VCF}}" type="text/vcard" download="{{VCF}}">Save contact</a>
+    </div>
+  </section>
+
+  <div class="below">
+
+    <!-- ================================================== contact rows === -->
+    <h2 class="sr-only">Contact</h2>
+    <nav class="links">
+      <a class="row" href="https://wa.me/{{WHATSAPP_DIGITS}}" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <path d="M20.5 11.8a8.4 8.4 0 0 1-12.5 7.3l-4.6 1.4 1.4-4.5A8.4 8.4 0 1 1 20.5 11.8Z"/>
+          <path d="M9 8.3c.2-.4.4-.4.6-.4h.5c.2 0 .4 0 .6.5l.7 1.6c.1.2 0 .4-.1.5l-.4.5c-.2.2-.2.3 0 .6a6 6 0 0 0 2.6 2.3c.3.1.4 0 .6-.1l.5-.6c.2-.2.3-.2.5-.1l1.5.8c.2.1.3.2.3.4a1.7 1.7 0 0 1-1.6 1.6 6.8 6.8 0 0 1-4.5-2.3 7.4 7.4 0 0 1-2-3.4 2.8 2.8 0 0 1 .2-1.9Z"/>
+        </svg>
+        <span>WhatsApp</span>
+      </a>
+
+      <a class="row" href="mailto:{{EMAIL}}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <rect x="2.5" y="5" width="19" height="14" rx="2.5"/>
+          <path d="m3.4 6.6 8.6 5.7 8.6-5.7"/>
+        </svg>
+        <span>Email</span>
+      </a>
+
+      <a class="row" href="tel:{{PHONE}}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <path d="M6.6 3.2h-2A1.6 1.6 0 0 0 3 4.9C3 13.2 10.8 21 19.1 21a1.6 1.6 0 0 0 1.7-1.6v-2a1 1 0 0 0-.8-1l-3.1-.7a1 1 0 0 0-1 .4l-.9 1.2a13.7 13.7 0 0 1-5.3-5.3l1.2-.9a1 1 0 0 0 .4-1l-.7-3.1a1 1 0 0 0-1-.8Z"/>
+        </svg>
+        <span>Call</span>
+      </a>
+
+      <a class="row" href="{{LINKEDIN}}" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <rect x="3" y="3" width="18" height="18" rx="3.5"/>
+          <path d="M7.5 10.4v6.1M7.5 7.6v.4M11.2 16.5v-6.1M11.2 12.9c0-1.4.9-2.5 2.2-2.5s2.2 1.1 2.2 2.5v3.6"/>
+        </svg>
+        <span>LinkedIn</span>
+      </a>
+
+      <a class="row" href="https://bellcurveconsultancy.com" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M3.3 12h17.4"/>
+          <path d="M12 3a13.6 13.6 0 0 1 0 18 13.6 13.6 0 0 1 0-18Z"/>
+        </svg>
+        <span>bellcurveconsultancy.com</span>
+      </a>
+    </nav>
+
+    <!-- ============================================================ bio === -->
+    <p class="bio">{{SHORT_BIO}}</p>
+
+    <!-- ========================================================== work === -->
+    <section class="work">
+      <h2 class="sr-only">Work</h2>
+
+      <article class="work-block">
+        <h3><a href="https://bellcurveconsultancy.com" rel="noopener">Bell Curve Consultancy</a></h3>
+        <p>Leadership intelligence and executive advisory. Executive search, leadership assessment and succession for boards, family enterprises and sovereign-adjacent institutions across the Gulf.</p>
+      </article>
+
+      <article class="work-block">
+        <h3>Global Suhaimi Group</h3>
+        <p>Joint ventures and corporate affairs. Advisory across a diverse JV portfolio on labour regulation, HR enablement and the national workforce mandates that decide whether a partnership stays operationally resilient.</p>
+      </article>
+
+      <article class="work-block">
+        <h3>Corporate Governance</h3>
+        <p>A trusted advisor to boards and CEOs on leadership compensation trends and on retention strategies that align executive incentives with long-term stability, built on twenty years in organizational effectiveness and HR transformation.</p>
+      </article>
+    </section>
+
+    <!-- ========================================================= footer === -->
+    <footer>
+      <p>Based in Dhahran, Saudi Arabia. Working across the Gulf and MENA.</p>
+      <p class="colophon">
+        &copy; <span data-year>2026</span> {{FULL_NAME}}. All rights reserved.<br>
+        Created by Team Besan
+      </p>
+    </footer>
+
+  </div>
+</main>
+
+<script>
+/* The page is fully functional with JavaScript disabled: every action above
+   is a real <a>. This only keeps the footer year from going stale; the year
+   is hard-coded in the markup so it is correct without JS. */
+(function () {
+  var year = document.querySelector("[data-year]");
+  if (year) { year.textContent = new Date().getFullYear(); }
+})();
+</script>
+
+<!-- Vercel Analytics (cookieless, same-origin, no consent banner required).
+     Off by default so the page makes zero requests beyond its own assets.
+     To enable: turn Analytics on for the project in the Vercel dashboard and
+     uncomment the line below.
+<script defer src="/_vercel/insights/script.js"></script>
+-->
+</body>
+</html>
