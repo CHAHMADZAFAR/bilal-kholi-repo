@@ -167,6 +167,55 @@ splits the job title away from the employer it belongs to.
 
 ---
 
+## Email signature
+
+`signature.html` is the signature, and nothing else — open it in a browser,
+select all, copy, and paste into your mail client's signature box.
+
+```
+https://bilal-kholi-repo.vercel.app/signature.html
+```
+
+It is 392 x 76 px: portrait, a champagne hairline, name and title, and a QR
+code for the card. Gmail → Settings → Signature; Outlook → File → Options →
+Mail → Signatures; Apple Mail → Settings → Signatures (untick "Always match
+my default message font" first).
+
+**The images are hosted, not embedded, and that is deliberate.** Gmail and
+Outlook both refuse `data:` URI images in a mail body, so a signature's
+images have to be absolute URLs on a public host. They point at this site,
+which means **the signature breaks if this site goes down or moves**. If the
+card ever moves to a custom domain, update the three absolute URLs in
+`signature.html` and regenerate the QR.
+
+### The QR code
+
+Encodes `https://bilal-kholi-repo.vercel.app/`. Version 3, error correction
+M, navy on white.
+
+It renders at **76 px, and that size is not arbitrary**. Decoding was tested
+at descending sizes: it reads reliably down to 68 px and fails at 56 px. 76
+leaves margin for a phone camera at an angle, which is harder than a clean
+software decode. **Do not shrink it below 68 px** — it stops being a QR code
+and becomes decoration.
+
+Both images are also wrapped in links, so a recipient who cannot scan can
+just click.
+
+### Regenerating
+
+```bash
+pip install Pillow segno
+python3 tools/make_signature_assets.py
+```
+
+Writes `assets/qr.png` and `assets/sig-photo.jpg`. The portrait is a
+head-and-shoulders crop of `assets/photo.jpg`, not a centre crop — at 64 px
+a centre crop of that photo is mostly suit. The crop window is three
+constants at the top of the script; re-check them if the portrait changes.
+
+---
+
 ## Local preview
 
 ```bash
